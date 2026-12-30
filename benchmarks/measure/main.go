@@ -7,10 +7,10 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	ur "github.com/Habel2005/u8rank"
 	"os"
 	"path/filepath"
 	"time"
-	ur "u8rank"
 )
 
 func must(err error) {

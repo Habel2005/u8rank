@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	ur "u8rank"
+	ur "github.com/Habel2005/u8rank"
 )
 
 const usage = `Usage: u8rank encode|decode|inspect|verify|compare|benchmark [INPUT|-] [-o PATH] [--profile C|W|A] [--limit BYTES]

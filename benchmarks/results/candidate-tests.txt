@@ -1,0 +1,61 @@
+mkdir -p bin
+go build -trimpath -o bin/u8rank ./cmd/u8rank
+go: writing stat cache: mkdir /Users/Habel/go/pkg/mod/cache/download: operation not permitted
+test -z "$(gofmt -l *.go cmd benchmarks/measure benchmarks/stream)"
+go vet ./...
+go test -count=1 ./...
+ok  	github.com/Habel2005/u8rank	1.863s
+?   	github.com/Habel2005/u8rank/benchmarks/measure	[no test files]
+?   	github.com/Habel2005/u8rank/benchmarks/stream	[no test files]
+?   	github.com/Habel2005/u8rank/cmd/u8rank	[no test files]
+python3.13 scripts/freeze.py
+Local UCD 15.1.0
+v1.json f65924dc761a17ef2c14c97080eb9d5e417a670468a2edad25653071aab5e822
+python3.13 tests/reference_test.py -v
+test_all_short (__main__.Reference.test_all_short) ... ok
+test_all_tails (__main__.Reference.test_all_tails) ... ok
+test_bad (__main__.Reference.test_bad) ... ok
+test_toy (__main__.Reference.test_toy) ... ok
+test_vectors (__main__.Reference.test_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.833s
+
+OK
+node js/test.mjs
+JS complete { count: 198297, vectors: 51 }
+python3.13 tests/interop.py
+C SQLite + CLI + file + JSON: 7 sizes, tails [0, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50]
+C last failing n through 10000: 2289
+W SQLite + CLI + file + JSON: 7 sizes, tails [0, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32]
+W last failing n through 10000: 1469
+A SQLite + CLI + file + JSON: 7 sizes, tails [0, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 25, 26, 27]
+A last failing n through 10000: 10000
+UCD 15.1.0
+NFKC C pairs 2452356 changes 0
+NFC C pairs 2452356 changes 0
+python3.13 tests/negative.py
+179 malformed or unused-rank frames rejected by Python, Go and JS
+python3.13 reference/math_model.py > .cache/capacity.csv
+python3.13 tests/capacity.py
+python3.13 scripts/demo.py --check
+python3.13 tests/consumer.py
+go: creating new go.mod: module example.org/ur1check
+go: to add module requirements and sums:
+	go mod tidy
+go: downloading github.com/Habel2005/u8rank v0.1.0
+go: added github.com/Habel2005/u8rank v0.1.0
+External Go example and versioned CLI passed all shared vectors via isolated file proxy.
+go test -run='^$' -fuzz=FuzzDecode -fuzztime=10s -parallel=2 .
+fuzz: elapsed: 0s, gathering baseline coverage: 0/43 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 43/43 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 282004 (93971/sec), new interesting: 1 (total: 44)
+fuzz: elapsed: 6s, execs: 570932 (96308/sec), new interesting: 1 (total: 44)
+fuzz: elapsed: 9s, execs: 868116 (99062/sec), new interesting: 3 (total: 46)
+fuzz: elapsed: 10s, execs: 966078 (90031/sec), new interesting: 4 (total: 47)
+PASS
+ok  	github.com/Habel2005/u8rank	10.686s
+ok  	github.com/Habel2005/u8rank	15.647s
+?   	github.com/Habel2005/u8rank/benchmarks/measure	[no test files]
+?   	github.com/Habel2005/u8rank/benchmarks/stream	[no test files]
+?   	github.com/Habel2005/u8rank/cmd/u8rank	[no test files]

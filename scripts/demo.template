@@ -1,142 +1,156 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
+<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>U8Rank · File lab</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src blob: data:;base-uri 'none';form-action 'none'">
+<title>U8Rank / Byte lab</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6f4;color:#172a32;font:16px/1.5 system-ui,sans-serif}
-main{width:min(860px,94%);margin:5vh auto}
-header,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding-bottom:16px;border-bottom:1px solid #ccd6d3;font-weight:650}
-header span{font-size:13px;color:#116b5e}
-b.logo{font:bold 18px monospace;letter-spacing:-.6px}
-h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.6px;margin:28px 0 4px;line-height:1.16}
-p{color:#50626a;margin:8px 0 20px}
-button,.choose,a,select{font:600 14px system-ui,sans-serif;border:1px solid #c2d1ce;border-radius:7px;background:white;color:#17353d;padding:10px 14px;cursor:pointer;text-decoration:none}
-.choose,button{background:#096b60;color:white;border-color:#096b60}
-:is(button,.choose,a,select):hover{box-shadow:0 0 0 3px #b0d9cf}
-:focus-visible,.choose:focus-within{outline:3px solid #bd6300;outline-offset:3px}
-#pick{position:absolute;width:1px;height:1px;opacity:0}
-#name{flex:1;min-width:100px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:14px}
-article{background:white;border:1px solid #dbe4e0;border-radius:12px;padding:20px 24px;margin-top:18px}
-h2{font-size:16px;letter-spacing:-.25px;margin:0}
-#saving{font-weight:700;color:#006c59}
-.metric{display:grid;grid-template-columns:90px 1fr 132px;align-items:center;gap:16px;margin-top:14px;font-size:14px}
-.metric span{background:#eef2f1;border-radius:3px;overflow:hidden}
-i{display:block;height:12px;background:#73929f}
-#rankbar{background:#048474}
-#basebar{background:#304c62}
-output{font:14px monospace;text-align:right}
-textarea{white-space:pre;overflow:auto;width:100%;height:112px;background:#f6f8f7;color:#243e4b;resize:vertical;border:1px solid #cedbd6;border-radius:6px;font:14px/1.6 monospace;padding:10px;margin:14px 0}
-small,footer{color:#50626a;font-size:13px}
-#status{margin:13px 0 0;font-size:14px}
-footer{margin:14px 2px 0}
-[hidden]{display:none}
-@media(max-width:520px){article{padding:16px}.metric{grid-template-columns:70px 1fr 105px;gap:6px}#name{order:3;flex-basis:100%}output{font-size:12px}.tools a{font-size:13px;padding:9px}}
-</style></head><body><main>
-<header><b class="logo">U8Rank / UR1</b><span>● &nbsp; Offline file lab</span></header>
-<h1>How many bytes does text cost?</h1>
-<p>Choose a binary file up to 4 MiB or try the sample. Everything runs in this tab.</p>
-<div class="row">
-<label class="choose">Choose file<input type="file" id="pick"></label>
-<span id="name"></span>
-<select aria-label="Alphabet profile" id="profile"><option value="C">C · Curated</option><option value="A">A · ASCII</option><option value="W">W · Wide</option></select>
-</div>
-<article>
-<div class="row"><h2>Storage comparison</h2><span id="saving"></span></div>
-<div class="metric">Binary<span><i id="rawbar"></i></span><output id="raw"></output></div>
-<div class="metric">Base64<span><i id="basebar"></i></span><output id="base"></output></div>
-<div class="metric">U8Rank<span><i id="rankbar"></i></span><output id="rank"></output></div>
-<p id="json" style="margin:16px 0 0;font-size:14px"></p>
-</article>
-<article>
-<div class="row"><h2><label for="frame">Encoded text</label></h2><small>Paste a complete UR1 frame to decode it.</small></div>
-<textarea dir="ltr" id="frame" wrap="off" spellcheck="false" maxlength="6000000" autocomplete="off" autocapitalize="none"></textarea>
-<div class="tools"><button id="verify">Verify and decode</button><a id="saveText" download="frame.ur1.txt">Save text</a><a id="saveBytes" download="recovered.bin">Save decoded file</a></div>
-<p role="status" id="status"></p>
-</article>
-<footer><span>Exact UTF-8 required. Copying or normalizing can change the text.</span><span>CRC-32 checks accidental damage.</span></footer>
-</main>
+*{box-sizing:border-box}body{background:#f8f6ee;color:#172421;margin:0 auto;padding:0 5vw 48px;max-width:1260px;font:16px/1.5 system-ui,sans-serif}
+header,footer,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer,small,button,select,.actions a,output,.tag{font:600 12px/1.5 ui-monospace,monospace}
+header{padding:22px 0;border-bottom:2px solid;letter-spacing:.06em}
+.logo{font-size:18px;letter-spacing:-1px}.logo:before{content:"";display:inline-block;background:repeating-linear-gradient(90deg,#e34119 0 5px,transparent 5px 8px);width:29px;height:18px;transform:skew(-18deg);margin-right:12px;vertical-align:-3px}
+h1{font-size:clamp(54px,7vw,88px);line-height:1;letter-spacing:-.045em;word-spacing:.055em;margin:0}em{color:#d7401d;font-style:normal}
+h2{font-size:24px;letter-spacing:-1px;margin:0}p{max-width:65ch;color:#46504b;margin:10px 0}
+.hero,.pair{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.hero{padding:44px 0}.drop{padding:28px;background:#e8e9dd;outline:1px dashed #758276;outline-offset:-6px;text-align:center;cursor:pointer;position:relative}
+.drop:hover,.active,.drop:focus-within{background:#faddc9;outline-color:#c33915}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+section{border-top:1px solid #9fa89c;padding:21px 0 27px}
+button,select,.actions a{border:1px solid #172421;background:none;padding:9px 12px;color:inherit;cursor:pointer;text-decoration:none}button,.actions a:last-child{background:#172421;color:white}
+button:hover,.actions a:hover{background:#ae3112;color:white}
+#name{overflow-wrap:anywhere;min-width:0}#status{color:#a53012}
+table{width:100%;border-collapse:collapse;font:14px/1.5 ui-monospace,monospace;text-align:right;margin:12px 0}
+td,th{padding:9px 0;border-bottom:1px solid #d8dacf}th{font-size:12px;font-weight:500;color:#46504b}
+td:first-child,th:first-child{text-align:left}tr:last-child td{color:#af3414;font-weight:bold}
+.bar{width:30%;padding:0 24px}.bar i{display:block;background:#69817a;height:11px}tr:last-child i{background:#e34119}
+.pair img{display:block;width:100%;height:clamp(155px,20vw,260px);object-fit:contain;background:#e9e9df;margin-top:8px}
+#cells{display:flex;gap:2px;margin:18px 0 10px;min-height:38px}
+#cells span{background:#254f47;flex:1;border-bottom:5px solid #153933;min-width:0}
+#cells .double{flex:2;background:#ef592d;border-color:#ad3215}
+textarea{width:100%;margin:10px 0;padding:12px;background:#fffef8;border:1px solid #afb6aa;white-space:pre;font:13px/1.7 monospace}
+footer{border-top:2px solid;padding-top:18px}a{color:inherit}.tag{color:#a73213} [hidden]{display:none!important}
+@media(max-width:720px){.hero{grid-template-columns:1fr;gap:20px;padding:24px 0}.bar{display:none}table,th{font-size:11px}.pair{gap:8px}td,th{padding:9px 2px}.actions{justify-content:flex-start;gap:8px}.actions a,button{padding:8px}header{font-size:10px}}
+</style>
+<header><b class="logo">U8Rank</b><span>UR1 / BYTE LAB</span><span>● LOCAL ONLY</span></header>
+<main>
+<div class="hero"><div><h1>Byte for <em>byte.</em></h1><p>Pack binary files into UTF-8 text. Measure the cost, then recover every original byte.</p></div>
+<label class="drop" id="drop"><strong>Drop a file here or browse ↗</strong><br><small>Any format · 4 MiB maximum · no uploads</small><input type="file" id="pick" aria-label="Choose a file"></label></div>
+<section><div class="line"><h2 id="name">Synthetic sample</h2><select id="profile" aria-label="Profile"><option value="C">C / Curated</option><option value="W">W / Wide</option><option value="A">A / ASCII</option></select></div>
+<table><thead><tr><th>Format</th><th class="bar">Relative bytes</th><th>Bytes</th><th>Characters</th><th>Encode</th><th>Decode</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="line"><strong id="saving"></strong><output id="status" role="status"></output></div>
+<p><small>Text sizes count UTF-8 bytes. Characters count Unicode scalars. Times cover one local JS call per direction, excluding display and the final byte comparison.</small></p></section>
+<section class="pair" id="photos" hidden><div><small>01 / ORIGINAL</small><img id="before" alt="Original raster"></div><div><small>02 / RECOVERED</small><img id="after" alt="Decoded raster"></div></section>
+<section><div class="line"><h2>Inside the first block</h2><output id="widths"></output></div><div id="cells"></div>
+<small id="legend"></small>
+<p>The encoder treats each block as an integer. Each possible first character owns a range of integers sized by how many endings fit. The encoder selects that range and repeats with the remainder. The decoder adds the offsets back.</p></section>
+<section><div class="line"><h2>Encoded text</h2><output id="json"></output></div>
+<textarea rows="4" id="frame" aria-label="UR1 frame" spellcheck="false" wrap="off" maxlength="6000000" autocapitalize="none"></textarea>
+<div class="actions"><button id="recover">Decode pasted text</button><a id="text" download="frame.ur1.txt">Save text ↓</a><a id="binary" download="recovered.bin">Save recovered file ↓</a></div></section>
+<section><h2>Where it fits</h2><p>Use exact Unicode text fields. Normalization and line wrapping can corrupt the frame. Small files pay a 21-byte framing cost. ASCII escaping can erase the savings. Base64 was smaller after gzip and Brotli on the large random sample. Prefer native bytes when available.</p></section>
+</main><footer><span>U8Rank / v0.1.0</span><!-- LAB --><a href="https://github.com/Habel2005/u8rank">Source &amp; research ↗</a></footer>
 <script>
 'use strict'
 /* LICENSES */
 /* CODEC */
-const el = id => document.getElementById(id)
-const size = n => n.toLocaleString('en-US') + ' B'
-const cap = 4 * 1024 * 1024
-let input = new Uint8Array(4096)
-let seed = 71237
-for (let j = 0; j < input.length; j++) {
-  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
-  input[j] = seed >>> 24
+const $ = id => document.getElementById(id)
+const fmt = n => n.toLocaleString('en-US')
+const cap = 4194304
+const bytesOf = s => new TextEncoder().encode(s).length
+let raw, nameShown, urls = []
+function link(data, type) {
+  const url = URL.createObjectURL(new Blob([data], {type}))
+  urls.push(url)
+  return url
 }
-function clearLinks () {
-  for (const id of ['saveBytes', 'saveText']) {
-    const link = el(id)
-    if (link.href) URL.revokeObjectURL(link.href)
-    link.removeAttribute('href')
-    link.hidden = true
+function clear() {
+  urls.forEach(url => URL.revokeObjectURL(url))
+  urls = []
+  $('photos').hidden = $('binary').hidden = $('text').hidden = true
+}
+function timed(fn) {
+  const start = performance.now()
+  const value = fn()
+  return [value, (performance.now()-start).toFixed(2)+' ms']
+}
+function base64(data) {
+  const parts = []
+  for(let i=0;i<data.length;i+=8192) parts.push(String.fromCharCode(...data.subarray(i,i+8192)))
+  return btoa(parts.join(''))
+}
+function show(data,name,profile) {
+  const [s,e] = timed(()=>encode(data,profile))
+  const [copy,d] = timed(()=>decode(s,cap))
+  const [b,be] = timed(()=>base64(data))
+  const [back,bd] = timed(()=>Uint8Array.from(atob(b),ch=>ch.charCodeAt(0)))
+  if(copy.length!==data.length || back.length!==data.length || !copy.every((x,i)=>x===data[i] && x===back[i])) throw Error('Byte comparison failed')
+  clear()
+  raw=data
+  nameShown=name
+  $('name').textContent=name
+  $('profile').value=profile
+  const n=bytesOf(s)
+  $('rows').replaceChildren()
+  for(const [label,len,chars,enc,dec] of [['Original',data.length,'—','—','—'],['Base64',b.length,fmt(b.length),be,bd],['UR1 '+profile,n,fmt(s.length),e,d]]) {
+    const tr=$('rows').insertRow()
+    tr.insertCell().textContent=label
+    const cell=tr.insertCell()
+    cell.className='bar'
+    cell.appendChild(document.createElement('i')).style.width=100*len/Math.max(n,b.length)+'%'
+    for(const value of [fmt(len),chars,enc,dec]) tr.insertCell().textContent=value
+  }
+  $('saving').textContent=n===b.length?'Equal size to Base64':fmt(Math.abs(n-b.length))+' bytes '+(n<b.length?'smaller':'larger')+' than Base64'
+  $('status').textContent='✓ Exact byte match · CRC-32 verified'
+  $('json').textContent=fmt(bytesOf(JSON.stringify(s)))+' bytes in direct JSON'
+  $('frame').value=s
+  $('binary').href=link(copy,'application/octet-stream')
+  $('binary').download='recovered-'+name.replace(/[^a-zA-Z0-9._-]/g,'_')
+  $('text').href=link(s,'text/plain;charset=utf-8')
+  $('binary').hidden=$('text').hidden=false
+  const book=get(profile), k=Math.min(data.length,book.k), m=book.tail[k]
+  $('cells').replaceChildren()
+  let ones=0,twos=0
+  for(const ch of s.slice(13,-8)){
+    if(ones+twos*2>=m) break
+    const cell=document.createElement('span')
+    if(ch.charCodeAt(0)>127){twos++;cell.className='double'}else ones++
+    cell.title='U+'+ch.charCodeAt(0).toString(16).padStart(4,'0').toUpperCase()
+    $('cells').append(cell)
+  }
+  $('widths').textContent=k+' input bytes → '+m+' payload bytes'
+  $('legend').textContent=ones+' one-byte symbols (green) + '+twos+' two-byte symbols (orange) · '+book.k+' → '+book.m+' per full block'
+  const sig=Array.from(data.subarray(0,12),v=>v.toString(16).padStart(2,'0')).join('')
+  const mime=sig.startsWith('ffd8ff')?'image/jpeg':sig.startsWith('89504e470d0a1a0a')?'image/png':/^52494646........57454250/.test(sig)?'image/webp':''
+  if(mime){
+    $('before').src=link(data,mime)
+    $('after').src=link(copy,mime)
+    $('photos').hidden=false
   }
 }
-function save (id, data, type) {
-  const link = el(id)
-  link.href = URL.createObjectURL(new Blob([data], { type }))
-  link.hidden = false
+function error(err){$('status').textContent=err.message;clear()}
+async function read(file){
+  if(!file)return
+  try{
+    if(file.size>cap)throw Error('Choose a file of 4 MiB or less')
+    show(new Uint8Array(await file.arrayBuffer()),file.name,$('profile').value)
+  }catch(err){error(err)}
 }
-function show (s, bytes, name) {
-  clearLinks()
-  const n = bytes.length
-  const base = 4 * Math.ceil(n / 3)
-  const text = new TextEncoder().encode(s).length
-  const wire = new TextEncoder().encode(JSON.stringify(s)).length
-  const largest = Math.max(text, base)
-  for (const [key, count] of [['raw', n], ['rank', text], ['base', base]]) {
-    el(key).textContent = size(count)
-    el(key+'bar').style.width = (100 * count / largest) + '%'
-  }
-  el('name').textContent = name
-  el('json').textContent = 'JSON string with quotes · ' + size(wire) + ' in direct UTF-8'
-  el('saving').textContent = text === base ? 'Same size as Base64' :
-    size(Math.abs(base-text)) + (base > text ? ' smaller' : ' larger') + ' than Base64'
-  el('frame').value = s
-  el('profile').value = s[3]
-  el('status').textContent = 'Verified · ' + size(n) + ' recovered. CRC-32 passed.'
-  save('saveBytes', bytes, 'application/octet-stream')
-  save('saveText', s, 'text/plain;charset=utf-8')
-  input = bytes
+$('pick').onchange=event=>read(event.target.files[0])
+for(const event of ['dragover','drop','dragleave']) $('drop').addEventListener(event,e=>{
+  e.preventDefault()
+  $('drop').classList.toggle('active',event==='dragover')
+  if(event==='drop')read(e.dataTransfer.files[0])
+})
+$('profile').onchange=()=>show(raw,nameShown,$('profile').value)
+$('frame').oninput=()=>{clear();$('status').textContent='Edited · decode to update'}
+$('recover').onclick=()=>{
+  try{const s=$('frame').value;show(decode(s,cap),'file.bin',s[3])}catch(err){error(err)}
 }
-function load (bytes, name) {
-  if (bytes.length > cap) throw new Error('Choose a file of 4 MiB or less.')
-  const s = encode(bytes, el('profile').value)
-  const copy = decode(s, cap)
-  if (copy.length !== bytes.length || !copy.every((v,i) => v === bytes[i])) throw new Error('Byte comparison failed.')
-  show(s, copy, name)
+const canvas=document.createElement('canvas')
+canvas.width=720;canvas.height=360
+const ctx=canvas.getContext('2d')
+ctx.fillStyle='#f2d9aa';ctx.fillRect(0,0,720,360)
+ctx.fillStyle='#ec4b22';ctx.beginPath();ctx.arc(498,135,87,0,Math.PI*2);ctx.fill()
+for(let i=0;i<55;i++){
+  ctx.beginPath();ctx.moveTo(0,360)
+  for(let x=0;x<=720;x+=3)ctx.lineTo(x,165+i*4+37*Math.sin(x/94+i*.064)+13*Math.cos(x/46-i*.05))
+  ctx.lineTo(720,360);ctx.fillStyle=i%3===0?'#87a999':'#143f39';ctx.fill()
 }
-function report (e) {
-  clearLinks()
-  el('status').textContent = 'Could not verify. ' + e.message
-}
-el('pick').onchange = async event => {
-  const file = event.target.files[0]
-  if (!file) return
-  el('pick').disabled = true
-  try {
-    if (file.size > cap) throw new Error('Choose a file of 4 MiB or less.')
-    load(new Uint8Array(await file.arrayBuffer()), file.name)
-  } catch (e) { report(e) } finally { el('pick').disabled = false; el('pick').value = '' }
-}
-el('profile').onchange = () => { try { load(input, el('name').textContent) } catch (e) { report(e) } }
-el('frame').oninput = () => {
-  clearLinks()
-  el('status').textContent = 'Text changed. Verify it to refresh the comparison.'
-}
-el('verify').onclick = () => {
-  try {
-    const s = el('frame').value
-    show(s, decode(s, cap), 'Decoded frame')
-  } catch (e) { report(e) }
-}
-load(input, 'Generated sample · 4 KiB')
-</script></body></html>
+show(Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]),v=>v.charCodeAt(0)),'tideline.png','C')
+</script></html>

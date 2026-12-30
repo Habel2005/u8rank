@@ -60,3 +60,9 @@ Median peak RSS across three fresh invocations per direction for 2,097,169 bytes
 | stream-W | 4.17 | 4.20 |
 | u8rank-A | 14.62 | 14.17 |
 | stream-A | 4.31 | 4.38 |
+
+## Compressed transport and image storage
+
+The [separate transport study](../../RESEARCH.md#compression-and-browser-validation) tests direct JSON, gzip and Brotli on nine inputs. Base64 beat UR1 C on every compressed fixture. See [compression trials](compression.csv) and [browser measurements](browser.json).
+
+![Relative bytes saved against Base64](compression.png)

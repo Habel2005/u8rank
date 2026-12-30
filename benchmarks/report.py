@@ -111,4 +111,9 @@ for p in ['u8rank-C','stream-C','u8rank-W','stream-W','u8rank-A','stream-A']:
     peaks = [median(int(x['peak_rss_bytes'])/1048576 for x in mem if x['codec']==p
                     and x['operation']==op and x['n']=='2097169') for op in ('encode','decode')]
     lines.append(f'| {p} | {peaks[0]:.2f} | {peaks[1]:.2f} |')
+lines += ['', '## Compressed transport and image storage', '',
+          'The [separate transport study](../../RESEARCH.md#compression-and-browser-validation) '
+          'tests direct JSON, gzip and Brotli on nine inputs. Base64 beat UR1 C on every compressed fixture. '
+          'See [compression trials](compression.csv) and [browser measurements](browser.json).', '',
+          '![Relative bytes saved against Base64](compression.png)']
 (R/'REPORT.md').write_text('\n'.join(lines)+'\n')

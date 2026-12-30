@@ -2,9 +2,9 @@
 package main
 
 import (
+	ur "github.com/Habel2005/u8rank"
 	"io"
 	"os"
-	ur "u8rank"
 )
 
 func main() {

@@ -43,7 +43,7 @@ The most directly overlapping count is [qntm's enumeration of JSON string litera
 | [yEnc implementation](https://github.com/animetosho/node-yencode) | A byte-oriented Usenet transport with escaping of exceptional bytes. Arbitrary output bytes have no general valid UTF-8 guarantee. |
 | [CBOR](https://datatracker.ietf.org/doc/html/rfc8949#section-3.1), [MessagePack](https://github.com/msgpack/msgpack/blob/master/spec.md) and [Firestore Bytes](https://firebase.google.com/docs/firestore/storage-size) | Byte strings or binary fields permit a different storage contract. They avoid the text conversion. No cloud service was involved. |
 
-See also the [Unicode compression FAQ](https://www.unicode.org/faq/compression.html). The experiments omit compression for every contender. No sizes or prices for compressed network transports are inferred.
+See also the [Unicode compression FAQ](https://www.unicode.org/faq/compression.html). The original size study omits compression for every contender. See the separate compression validation below. No sizes or prices for compressed network transports are inferred.
 
 ## Engineering decisions and experiments
 
@@ -80,4 +80,41 @@ Base122 is an important counterexample to a broad win. It produced just 685,715 
 
 The three suites exercise all 197,376 one- and two-byte combinations across profiles, 51 known answers, every tail, leading zeros, extreme ranks, invalid binary as source bytes and canonical re-encoding. [Go tests](u8rank_test.go) also include large files, stream length errors, damaged checksums and a 30,000-case mutation campaign. Of these, 25,989 failed validation and 4,011 accepted cases re-encoded identically. The generator deliberately repairs checksums for some new valid ranks. [Differential tests](paths_test.go) compared 36,000 blocks. All three language entry points rejected [179 shared malformed cases](tests/negative.py), including the first unused rank for every nonempty block width. See [test log](benchmarks/results/tests.txt), [race detector](benchmarks/results/race.txt) and [fuzz run](benchmarks/results/fuzz.txt). Fuzz execution counts vary with machine speed. No failure required a minimized reproducer.
 
-[Transport observations](docs/interoperability.md) cover SQLite, local files, JSON and text transformations. Future work could formalize normalization closure, test a framed HTML-escape-resistant profile, and compare compression applied equally to complete serialized outputs. No real Firebase database, third-party middleware or clipboard path was tested.
+[Transport observations](docs/interoperability.md) cover SQLite, local files, JSON and text transformations. Future work could formalize normalization closure, test a framed HTML-escape-resistant profile, and study compressed multi-record envelopes. No real Firebase database, third-party middleware or clipboard path was tested.
+
+## Compression and browser validation
+
+### Direct storage versus compressed transmission
+
+The follow-up [runner](benchmarks/transport.py) independently generated three seeded 600,000-byte streams and six synthetic image files. It compressed each complete JSON string including quotes with no object wrapper or trailing LF. Python emitted literal Unicode with ensure_ascii=False. Every representation was decoded and compared, and each compressed body was decompressed to the same JSON bytes. File headers, HTTP headers, TLS, caching, and dictionaries shared across messages are outside the network model. Image file bytes themselves are retained intact.
+
+The reported gzip pair reproduced exactly. Seed 8311 gave the following observations. Times are median compression milliseconds across five synchronous calls after one warmup, excluding JSON generation, file I/O, process startup and decompression. The settings were CPython 3.13.2 gzip level 6, mtime 0, zlib 1.2.12 and Node 24.23.0 Brotli 1.2.1, generic mode, quality 5, window 22. Runtime differences preclude general speed rankings.
+
+| Codec | Text bytes | JSON bytes | gzip bytes | gzip ms | Brotli bytes | Brotli ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Base64 | 800,000 | 800,002 | 606,027 | 22.48 | 601,624 | 4.47 |
+| Base85 | 750,000 | 750,002 | 609,570 | 16.03 | 609,106 | 4.19 |
+| basE91 | 737,845 | 743,788 | 613,792 | 16.15 | 613,884 | 4.10 |
+| UR1 C | 714,307 | 714,309 | 652,211 | 14.90 | 650,101 | 3.92 |
+
+![Relative savings for the first random input and larger image of each type](benchmarks/results/compression.png)
+
+The direct JSON saving was 85,693 bytes. gzip reversed it to a 46,184-byte penalty and Brotli to a 48,477-byte penalty. Base64 beat UR1 after each compressor on all nine files, including both images per format. The 100-byte PNG also cost more under UR1 even before compression. On that tiny fixture Base85 won gzip and basE91 won Brotli. [All 36 rows with raw trials](benchmarks/results/compression.csv) · [Settings](benchmarks/results/compression.json)
+
+The information in the original bytes is unchanged. Base64 emits a predictable alphabet with about six bits per byte on random input. A byte-oriented entropy coder can remove much of the two-bit redundancy. UR1 uses more distinct byte values, and some of its structure depends on UTF-8 lead and continuation relationships and the remaining block budget. A general compressor does not have the UR1 decoder's exact model. On this fixture gzip removed 193,975 Base64 bytes versus 62,098 UR1 bytes. The measurements describe these compressors and settings, without implying an unavoidable compressed-size disadvantage. For bandwidth decisions measure the actual application envelope. H3 holds for literal UTF-8 in the stated setting and fails as a general compressed transport recommendation.
+
+### Browser JPEG storage
+
+The [standalone gallery](docs/images.html) creates 100 deterministic 240 × 160 Canvas drawings and exports JPEG at 0.82 quality. It accepts those native Base64 data URLs directly or restores identical JPEG bytes from UR1 C and uses image/jpeg Blob URLs. Equality is tested before timing. No original pixel equality is implied across lossy JPEG generation. [Raw Chrome 159.0.8154.113 observations](benchmarks/results/browser.json) were captured offline on the same M2 host with [this test](benchmarks/browser.cjs).
+
+| Images | JPEG bytes | Base64 URL bytes | C bytes | URL ready ms | C ready ms | Estimated RGBA MiB |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 30,831 | 41,346 | 36,920 | 0.10 | 4.00 | 1.46 |
+| 50 | 158,083 | 211,998 | 189,272 | 1.20 | 22.80 | 7.32 |
+| 100 | 318,071 | 426,540 | 380,807 | 3.00 | 46.50 | 14.65 |
+
+Storage counts UTF-8 including the data URL prefix or complete frame. A real store must also track MIME type for UR1 if unknown. Each series uses a warmup and three timed trials in alternating order. Medians include source preparation, DOM insertion, image.decode() and yields every five images. They exclude Canvas generation, encoding, storage I/O and guaranteed screen paint. Reused URLs can benefit from Chrome caching while each Blob gets a fresh URL. This measures a warm gallery workflow, not isolated JPEG decoder speeds or a cold load.
+
+RGBA estimates assume four bytes per pixel per image. Chrome's precise JS heap counter at 100 images had median end readings of 15.00 MiB for data URLs and 14.13 MiB for UR1. Both representations were resident, collection varied, and native pixel buffers, GPU allocations and Blob storage may be excluded. No memory advantage follows. The lazy mode observes visibility and revokes URLs on exit, reset and page exit. Chrome tests verified offscreen release and zero active URLs after cleanup. URL revocation does not force garbage collection.
+
+The JS codec is synchronous. Promise-based image decoding still leaves byte conversion on the main thread. The example yields between batches. For large collections, bound concurrency and move conversion into a worker if interaction latency matters. Prefer ordinary image URLs or stored binary when available. Consider UR1 when the storage quota measures raw UTF-8 and lazy decoding is affordable.

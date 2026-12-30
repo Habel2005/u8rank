@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
+<title>U8Rank / Image storage experiment</title>
+<style>
+body{max-width:960px;padding:4vw;margin:auto;background:#f8f6ee;color:#172421;font:16px/1.5 system-ui}
+a{color:inherit}h1{letter-spacing:-.06em;font-size:clamp(32px,5vw,58px);line-height:1}
+button{background:#143f39;color:white;border:none;padding:12px;cursor:pointer}button:disabled{opacity:.5}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+img{display:block;width:100%;aspect-ratio:1.5;background:#e9e5d9}
+pre{font-size:13px;white-space:pre-wrap;border-top:2px solid;padding:14px 0}
+</style>
+<a href="./index.html">← U8Rank</a><h1>JPEG storage experiment</h1>
+<p>Canvas compresses generated artwork to JPEG at quality 0.82. Both representations recover the exact JPEG bytes. The initial JPEG conversion itself is lossy.</p>
+<button id="lazy">Browse 100 lazily</button> <button id="run">Measure 10 / 50 / 100</button> <button id="clear">Release images</button>
+<p>Browsing decodes visible images on demand. Measurement loads all images in batches of five and waits for image decoding. Times exclude generation and storage. Memory estimates cover decoded pixels only.</p>
+<pre id="log" role="status">Ready · synthetic data only</pre><div id="grid"></div>
+<script>
+'use strict'
+/* LICENSES */
+/* CODEC */
+const grid=document.querySelector('#grid'), log=document.querySelector('#log')
+const buttons=[...document.querySelectorAll('button')]
+const urls=new Map()
+let observer
+const tick=()=>new Promise(resolve=>setTimeout(resolve,0))
+const bytes=s=>new TextEncoder().encode(s).length
+function fixtures(n){
+  const c=document.createElement('canvas')
+  c.width=240;c.height=160
+  const g=c.getContext('2d')
+  return Array.from({length:n},(_,i)=>{
+    g.fillStyle='hsl('+i*17+' 52% 75%)';g.fillRect(0,0,240,160)
+    for(let j=0;j<16;j++){
+      g.fillStyle='hsl('+(i*17+j*4)+' 50% '+(68-j*3)+'%)'
+      g.beginPath();g.arc(120+48*Math.sin(i+j/7),100+j*5,87-j*4,0,Math.PI*2);g.fill()
+    }
+    const data=c.toDataURL('image/jpeg',0.82)
+    const raw=Uint8Array.from(atob(data.split(',')[1]),x=>x.charCodeAt(0))
+    const frame=encode(raw)
+    const copy=decode(frame)
+    if(raw.length!==copy.length||!raw.every((x,j)=>copy[j]===x))throw Error('JPEG mismatch')
+    return {data,frame,original:raw.length}
+  })
+}
+function source(img,value){
+  if(value.startsWith('data:image/jpeg;base64,')){img.src=value;return}
+  const url=URL.createObjectURL(new Blob([decode(value)],{type:'image/jpeg'}))
+  urls.set(img,url)
+  img.src=url
+}
+function release(img){
+  img.removeAttribute('src')
+  if(urls.has(img)){URL.revokeObjectURL(urls.get(img));urls.delete(img)}
+}
+function reset(){
+  observer?.disconnect()
+  for(const img of grid.children)release(img)
+  grid.replaceChildren()
+}
+function tile(i){
+  const img=new Image()
+  img.alt='Synthetic JPEG '+(i+1)
+  grid.append(img)
+  return img
+}
+function browse(){
+  reset()
+  const items=fixtures(100)
+  observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!target.isConnected)continue
+      if(isIntersecting)source(target,items[target.dataset.index].frame)
+      else release(target)
+    }
+    log.textContent=urls.size+' active Blob URLs · scroll to load and release images'
+  })
+  items.forEach((_,i)=>{const img=tile(i);img.dataset.index=i;observer.observe(img)})
+}
+async function measure(items,key){
+  reset()
+  const values=items.map(x=>x[key])
+  const stored=values.reduce((sum,x)=>sum+bytes(x),0)
+  const heapStart=performance.memory?.usedJSHeapSize
+  const start=performance.now()
+  let conversion=0
+  for(let i=0;i<values.length;i+=5){
+    const images=values.slice(i,i+5).map((s,j)=>{
+      const img=tile(i+j)
+      const t=performance.now()
+      source(img,s)
+      conversion+=performance.now()-t
+      return img
+    })
+    await Promise.all(images.map(img=>img.decode()))
+    if(images.some(img=>img.naturalWidth!==240||img.naturalHeight!==160))throw Error('Invalid image')
+    await tick()
+  }
+  return {n:items.length,format:key,stored,jpeg:items.reduce((s,x)=>s+x.original,0),
+    ready_ms:performance.now()-start,heapStart,heapEnd:performance.memory?.usedJSHeapSize,source_ms:conversion,rgba:items.length*240*160*4,live:urls.size}
+}
+async function experiment(){
+  buttons.forEach(b=>b.disabled=true)
+  log.textContent='Images / format / stored bytes / ready ms / RGBA MiB\n'
+  reset()
+  try{
+    const items=fixtures(100)
+    const results=[]
+    for(const n of [10,50,100]){
+      for(let trial=0;trial<4;trial++){
+        for(const key of (trial%2?['data','frame']:['frame','data'])){
+          const row=await measure(items.slice(0,n),key)
+          if(trial)results.push({...row,trial})
+        }
+      }
+      for(const key of ['data','frame']){
+        const m=results.filter(r=>r.n===n&&r.format===key).sort((a,b)=>a.ready_ms-b.ready_ms)[1]
+        log.textContent+=[n,key==='data'?'Base64 URL':'UR1 C',m.stored,m.ready_ms.toFixed(2),(m.rgba/1048576).toFixed(2)].join(' / ')+'\n'
+      }
+    }
+    return results
+  }finally{
+    reset()
+    log.textContent+='Active URLs after release · '+urls.size
+    buttons.forEach(b=>b.disabled=false)
+  }
+}
+document.querySelector('#lazy').onclick=browse
+document.querySelector('#clear').onclick=()=>{reset();log.textContent='Active URLs · '+urls.size}
+document.querySelector('#run').onclick=()=>experiment().catch(e=>{log.textContent=e.message})
+window.addEventListener('pagehide',reset)
+</script></html>

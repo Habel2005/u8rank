@@ -20,6 +20,8 @@ test: build
 	$(PYTHON) tests/negative.py
 	$(PYTHON) reference/math_model.py > .cache/capacity.csv
 	$(PYTHON) tests/capacity.py
+	$(PYTHON) scripts/demo.py --check
+	$(PYTHON) tests/consumer.py
 
 fuzz:
 	go test -run='^$$' -fuzz=FuzzDecode -fuzztime=10s -parallel=2 .
@@ -38,7 +40,13 @@ benchmark: tools
 	$(MAKE) profile
 	$(PYTHON) benchmarks/run.py
 	$(PYTHON) benchmarks/memory.py
+	$(MAKE) compression
 	$(MAKE) report
 
 report:
 	$(PYTHON) benchmarks/report.py
+
+.PHONY: compression
+compression:
+	$(PYTHON) benchmarks/transport.py
+	$(PYTHON) benchmarks/compression_plot.py

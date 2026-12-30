@@ -51,7 +51,7 @@ For a validated PNG, a browser can set `image.src` to `URL.createObjectURL(new B
 
 ## Go
 
-The root module imports as `u8rank`. For another local module use `go mod edit -require=u8rank@v0.0.0 -replace=u8rank=/absolute/path/to/IMG` in the consuming project. The local module is unpublished.
+Use `github.com/Habel2005/u8rank`. Before a tag exists, point a consuming module at this checkout with `go mod edit -replace=github.com/Habel2005/u8rank=/absolute/path/to/IMG`, then run `go get github.com/Habel2005/u8rank@v0.1.0`. Remove the replacement after release.
 
 ```go
 package main
@@ -60,7 +60,7 @@ import (
     "bytes"
     "encoding/json"
     "fmt"
-    ur "u8rank"
+    ur "github.com/Habel2005/u8rank"
 )
 
 func main() {

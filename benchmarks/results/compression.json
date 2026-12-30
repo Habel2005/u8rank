@@ -1,0 +1,13 @@
+{
+  "python": "3.13.2",
+  "zlib": "1.2.12",
+  "node": "v24.23.0",
+  "brotli": "1.2.1",
+  "gzip_level": 6,
+  "mtime": 0,
+  "quality": 5,
+  "lgwin": 22,
+  "mode": 0,
+  "warmups": 1,
+  "samples": 5
+}
