@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>U8Rank · File lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:#172a32;font:16px/1.5 system-ui,sans-serif}
+main{width:min(860px,94%);margin:5vh auto}
+header,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #ccd6d3;font-weight:650}
+header span{font-size:13px;color:#116b5e}
+b.logo{font:bold 18px monospace;letter-spacing:-.6px}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.6px;margin:28px 0 4px;line-height:1.16}
+p{color:#50626a;margin:8px 0 20px}
+button,.choose,a,select{font:600 14px system-ui,sans-serif;border:1px solid #c2d1ce;border-radius:7px;background:white;color:#17353d;padding:10px 14px;cursor:pointer;text-decoration:none}
+.choose,button{background:#096b60;color:white;border-color:#096b60}
+:is(button,.choose,a,select):hover{box-shadow:0 0 0 3px #b0d9cf}
+:focus-visible,.choose:focus-within{outline:3px solid #bd6300;outline-offset:3px}
+#pick{position:absolute;width:1px;height:1px;opacity:0}
+#name{flex:1;min-width:100px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:14px}
+article{background:white;border:1px solid #dbe4e0;border-radius:12px;padding:20px 24px;margin-top:18px}
+h2{font-size:16px;letter-spacing:-.25px;margin:0}
+#saving{font-weight:700;color:#006c59}
+.metric{display:grid;grid-template-columns:90px 1fr 132px;align-items:center;gap:16px;margin-top:14px;font-size:14px}
+.metric span{background:#eef2f1;border-radius:3px;overflow:hidden}
+i{display:block;height:12px;background:#73929f}
+#rankbar{background:#048474}
+#basebar{background:#304c62}
+output{font:14px monospace;text-align:right}
+textarea{white-space:pre;overflow:auto;width:100%;height:112px;background:#f6f8f7;color:#243e4b;resize:vertical;border:1px solid #cedbd6;border-radius:6px;font:14px/1.6 monospace;padding:10px;margin:14px 0}
+small,footer{color:#50626a;font-size:13px}
+#status{margin:13px 0 0;font-size:14px}
+footer{margin:14px 2px 0}
+[hidden]{display:none}
+@media(max-width:520px){article{padding:16px}.metric{grid-template-columns:70px 1fr 105px;gap:6px}#name{order:3;flex-basis:100%}output{font-size:12px}.tools a{font-size:13px;padding:9px}}
+</style></head><body><main>
+<header><b class="logo">U8Rank / UR1</b><span>● &nbsp; Offline file lab</span></header>
+<h1>How many bytes does text cost?</h1>
+<p>Choose a binary file up to 4 MiB or try the sample. Everything runs in this tab.</p>
+<div class="row">
+<label class="choose">Choose file<input type="file" id="pick"></label>
+<span id="name"></span>
+<select aria-label="Alphabet profile" id="profile"><option value="C">C · Curated</option><option value="A">A · ASCII</option><option value="W">W · Wide</option></select>
+</div>
+<article>
+<div class="row"><h2>Storage comparison</h2><span id="saving"></span></div>
+<div class="metric">Binary<span><i id="rawbar"></i></span><output id="raw"></output></div>
+<div class="metric">Base64<span><i id="basebar"></i></span><output id="base"></output></div>
+<div class="metric">U8Rank<span><i id="rankbar"></i></span><output id="rank"></output></div>
+<p id="json" style="margin:16px 0 0;font-size:14px"></p>
+</article>
+<article>
+<div class="row"><h2><label for="frame">Encoded text</label></h2><small>Paste a complete UR1 frame to decode it.</small></div>
+<textarea dir="ltr" id="frame" wrap="off" spellcheck="false" maxlength="6000000" autocomplete="off" autocapitalize="none"></textarea>
+<div class="tools"><button id="verify">Verify and decode</button><a id="saveText" download="frame.ur1.txt">Save text</a><a id="saveBytes" download="recovered.bin">Save decoded file</a></div>
+<p role="status" id="status"></p>
+</article>
+<footer><span>Exact UTF-8 required. Copying or normalizing can change the text.</span><span>CRC-32 checks accidental damage.</span></footer>
+</main>
+<script>
+'use strict'
+/* LICENSES */
+/* CODEC */
+const el = id => document.getElementById(id)
+const size = n => n.toLocaleString('en-US') + ' B'
+const cap = 4 * 1024 * 1024
+let input = new Uint8Array(4096)
+let seed = 71237
+for (let j = 0; j < input.length; j++) {
+  seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+  input[j] = seed >>> 24
+}
+function clearLinks () {
+  for (const id of ['saveBytes', 'saveText']) {
+    const link = el(id)
+    if (link.href) URL.revokeObjectURL(link.href)
+    link.removeAttribute('href')
+    link.hidden = true
+  }
+}
+function save (id, data, type) {
+  const link = el(id)
+  link.href = URL.createObjectURL(new Blob([data], { type }))
+  link.hidden = false
+}
+function show (s, bytes, name) {
+  clearLinks()
+  const n = bytes.length
+  const base = 4 * Math.ceil(n / 3)
+  const text = new TextEncoder().encode(s).length
+  const wire = new TextEncoder().encode(JSON.stringify(s)).length
+  const largest = Math.max(text, base)
+  for (const [key, count] of [['raw', n], ['rank', text], ['base', base]]) {
+    el(key).textContent = size(count)
+    el(key+'bar').style.width = (100 * count / largest) + '%'
+  }
+  el('name').textContent = name
+  el('json').textContent = 'JSON string with quotes · ' + size(wire) + ' in direct UTF-8'
+  el('saving').textContent = text === base ? 'Same size as Base64' :
+    size(Math.abs(base-text)) + (base > text ? ' smaller' : ' larger') + ' than Base64'
+  el('frame').value = s
+  el('profile').value = s[3]
+  el('status').textContent = 'Verified · ' + size(n) + ' recovered. CRC-32 passed.'
+  save('saveBytes', bytes, 'application/octet-stream')
+  save('saveText', s, 'text/plain;charset=utf-8')
+  input = bytes
+}
+function load (bytes, name) {
+  if (bytes.length > cap) throw new Error('Choose a file of 4 MiB or less.')
+  const s = encode(bytes, el('profile').value)
+  const copy = decode(s, cap)
+  if (copy.length !== bytes.length || !copy.every((v,i) => v === bytes[i])) throw new Error('Byte comparison failed.')
+  show(s, copy, name)
+}
+function report (e) {
+  clearLinks()
+  el('status').textContent = 'Could not verify. ' + e.message
+}
+el('pick').onchange = async event => {
+  const file = event.target.files[0]
+  if (!file) return
+  el('pick').disabled = true
+  try {
+    if (file.size > cap) throw new Error('Choose a file of 4 MiB or less.')
+    load(new Uint8Array(await file.arrayBuffer()), file.name)
+  } catch (e) { report(e) } finally { el('pick').disabled = false; el('pick').value = '' }
+}
+el('profile').onchange = () => { try { load(input, el('name').textContent) } catch (e) { report(e) } }
+el('frame').oninput = () => {
+  clearLinks()
+  el('status').textContent = 'Text changed. Verify it to refresh the comparison.'
+}
+el('verify').onclick = () => {
+  try {
+    const s = el('frame').value
+    show(s, decode(s, cap), 'Decoded frame')
+  } catch (e) { report(e) }
+}
+load(input, 'Generated sample · 4 KiB')
+</script></body></html>

@@ -1,0 +1,31 @@
+goos: darwin
+goarch: arm64
+pkg: u8rank
+cpu: Apple M2
+BenchmarkPaths/bigEncode-8         	      19	  14118471 ns/op	  12.18 MB/s	  557256 B/op	   12280 allocs/op
+BenchmarkPaths/bigEncode-8         	      20	  14069690 ns/op	  12.23 MB/s	  557253 B/op	   12280 allocs/op
+BenchmarkPaths/bigEncode-8         	      20	  14325435 ns/op	  12.01 MB/s	  557235 B/op	   12280 allocs/op
+BenchmarkPaths/bigEncode-8         	      20	  14248556 ns/op	  12.07 MB/s	  557224 B/op	   12280 allocs/op
+BenchmarkPaths/bigEncode-8         	      20	  14024538 ns/op	  12.27 MB/s	  557237 B/op	   12280 allocs/op
+BenchmarkPaths/fixedEncode-8       	     100	   2839434 ns/op	  60.59 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedEncode-8       	     100	   2838216 ns/op	  60.61 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedEncode-8       	     100	   2875140 ns/op	  59.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedEncode-8       	     100	   2888601 ns/op	  59.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedEncode-8       	     100	   2860568 ns/op	  60.14 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/bigDecode-8         	      60	   4893101 ns/op	  35.16 MB/s	  753531 B/op	   12288 allocs/op
+BenchmarkPaths/bigDecode-8         	      61	   4944870 ns/op	  34.79 MB/s	  753526 B/op	   12288 allocs/op
+BenchmarkPaths/bigDecode-8         	      61	   4877787 ns/op	  35.27 MB/s	  753521 B/op	   12288 allocs/op
+BenchmarkPaths/bigDecode-8         	      61	   4856636 ns/op	  35.42 MB/s	  753523 B/op	   12288 allocs/op
+BenchmarkPaths/bigDecode-8         	      62	   4882370 ns/op	  35.24 MB/s	  753522 B/op	   12288 allocs/op
+BenchmarkPaths/fixedDecode-8       	     207	   1437298 ns/op	 119.69 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedDecode-8       	     207	   1441612 ns/op	 119.33 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedDecode-8       	     207	   1452514 ns/op	 118.44 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedDecode-8       	     207	   1439166 ns/op	 119.54 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/fixedDecode-8       	     207	   1446728 ns/op	 118.91 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/tableDecode-8       	     218	   1334426 ns/op	 128.92 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/tableDecode-8       	     224	   1334320 ns/op	 128.93 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/tableDecode-8       	     223	   1333363 ns/op	 129.02 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/tableDecode-8       	     223	   1335313 ns/op	 128.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPaths/tableDecode-8       	     223	   1359905 ns/op	 126.50 MB/s	       0 B/op	       0 allocs/op
+PASS
+ok  	u8rank	9.265s

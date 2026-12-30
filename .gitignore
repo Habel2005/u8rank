@@ -1,0 +1,10 @@
+/bin/
+/.cache/
+/benchmarks/corpus/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+/dist/
+*.ur1

@@ -1,0 +1,10 @@
+{
+  "name": "u8rank-experiments",
+  "private": true,
+  "dependencies": {
+    "node-base91": "0.3.4",
+    "base2048": "3.0.0",
+    "base32768": "5.0.1",
+    "base65536": "5.0.0"
+  }
+}

@@ -1,0 +1,95 @@
+codec,operation,n,peak_rss_bytes,trial
+u8rank-C,encode,102400,5324800,0
+u8rank-C,decode,102400,5390336,0
+u8rank-C,encode,102400,5292032,1
+u8rank-C,decode,102400,5537792,1
+u8rank-C,encode,102400,5111808,2
+u8rank-C,decode,102400,5308416,2
+stream-C,encode,102400,4685824,0
+stream-C,decode,102400,4440064,0
+stream-C,encode,102400,4587520,1
+stream-C,decode,102400,4456448,1
+stream-C,encode,102400,4521984,2
+stream-C,decode,102400,4325376,2
+u8rank-W,encode,102400,5242880,0
+u8rank-W,decode,102400,5324800,0
+u8rank-W,encode,102400,5210112,1
+u8rank-W,decode,102400,5193728,1
+u8rank-W,encode,102400,5259264,2
+u8rank-W,decode,102400,5308416,2
+stream-W,encode,102400,4390912,0
+stream-W,decode,102400,4325376,0
+stream-W,encode,102400,4423680,1
+stream-W,decode,102400,4489216,1
+stream-W,encode,102400,4505600,2
+stream-W,decode,102400,4505600,2
+u8rank-A,encode,102400,5193728,0
+u8rank-A,decode,102400,5242880,0
+u8rank-A,encode,102400,5275648,1
+u8rank-A,decode,102400,5242880,1
+u8rank-A,encode,102400,5308416,2
+u8rank-A,decode,102400,5324800,2
+stream-A,encode,102400,4538368,0
+stream-A,decode,102400,4341760,0
+stream-A,encode,102400,4390912,1
+stream-A,decode,102400,4374528,1
+stream-A,encode,102400,4374528,2
+stream-A,decode,102400,4341760,2
+base64,whole benchmark worker,102400,8814592,0
+base91,whole benchmark worker,102400,125501440,0
+base122,whole benchmark worker,102400,134463488,0
+base2048,whole benchmark worker,102400,108822528,0
+base32768,whole benchmark worker,102400,107151360,0
+base65536,whole benchmark worker,102400,112558080,0
+js-C,whole benchmark worker,102400,119095296,0
+base85,roundtrip process,102400,22265856,0
+hex,roundtrip process,102400,17694720,0
+base64url,roundtrip process,102400,17629184,0
+py-C,roundtrip process,102400,18579456,0
+u8rank-C,encode,2097169,15515648,0
+u8rank-C,decode,2097169,12861440,0
+u8rank-C,encode,2097169,12861440,1
+u8rank-C,decode,2097169,13189120,1
+u8rank-C,encode,2097169,15384576,2
+u8rank-C,decode,2097169,13320192,2
+stream-C,encode,2097169,4489216,0
+stream-C,decode,2097169,4505600,0
+stream-C,encode,2097169,4374528,1
+stream-C,decode,2097169,4603904,1
+stream-C,encode,2097169,4685824,2
+stream-C,decode,2097169,4325376,2
+u8rank-W,encode,2097169,15499264,0
+u8rank-W,decode,2097169,13811712,0
+u8rank-W,encode,2097169,15368192,1
+u8rank-W,decode,2097169,13189120,1
+u8rank-W,encode,2097169,12926976,2
+u8rank-W,decode,2097169,12910592,2
+stream-W,encode,2097169,4374528,0
+stream-W,decode,2097169,4456448,0
+stream-W,encode,2097169,4407296,1
+stream-W,decode,2097169,4407296,1
+stream-W,encode,2097169,4374528,2
+stream-W,decode,2097169,4341760,2
+u8rank-A,encode,2097169,15335424,0
+u8rank-A,decode,2097169,14761984,0
+u8rank-A,encode,2097169,12976128,1
+u8rank-A,decode,2097169,14958592,1
+u8rank-A,encode,2097169,15695872,2
+u8rank-A,decode,2097169,14860288,2
+stream-A,encode,2097169,4472832,0
+stream-A,decode,2097169,4341760,0
+stream-A,encode,2097169,4653056,1
+stream-A,decode,2097169,4734976,1
+stream-A,encode,2097169,4521984,2
+stream-A,decode,2097169,4587520,2
+base64,whole benchmark worker,2097169,32735232,0
+base91,whole benchmark worker,2097169,742637568,0
+base122,whole benchmark worker,2097169,494092288,0
+base2048,whole benchmark worker,2097169,430735360,0
+base32768,whole benchmark worker,2097169,393691136,0
+base65536,whole benchmark worker,2097169,416481280,0
+js-C,whole benchmark worker,2097169,311033856,0
+base85,roundtrip process,2097169,119193600,0
+hex,roundtrip process,2097169,25739264,0
+base64url,roundtrip process,2097169,24690688,0
+py-C,roundtrip process,2097169,34340864,0

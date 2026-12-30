@@ -1,0 +1,9 @@
+Matching benchmark source SHA-256 f5527dd0089f6b9a96de072193d5599182f6d0fbe35ccd77b81f04359d6aa17f
+Byte-for-byte match capacity.csv
+Byte-for-byte match constraints.json
+Byte-for-byte match corpus.json
+Byte-for-byte match pilot-baselines.txt
+Byte-for-byte match transport.csv
+59 fixture hashes matched
+773 rows matched in every non-timing field including decoded SHA-256
+Timings and process high-water marks are intentionally excluded.

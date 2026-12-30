@@ -1,0 +1,12 @@
+# Validation and operational limits
+
+UR1 carries arbitrary data. It provides no secrecy, sender authentication or tamper resistance. CRC-32 is a check for accidental changes to the reconstructed bytes. Someone who changes the bytes can update it. Validate application content separately.
+
+- Treat the complete text as untrusted. Decode only strict UTF-8, require exact spelling and length, check every block and reject unused ranks. Header inspection alone gives no assurance about the payload.
+- The default decoded limit is 16 MiB in Python, JS and the CLI. Go callers set their limit explicitly, typically `DefaultLimit`. The format's larger 32-bit range is a representation limit. Runtime string and array limits can be lower. Choose a smaller local cap on constrained devices.
+- Limit the incoming HTTP body, JSON parser, encoded text, CPU time and concurrent work before dispatch. In-memory APIs already hold the caller's input and can create multiple copies. Go checks the expected frame length and configured bound before growing a decoded buffer. The CLI buffers stdin and reads at most twice the decoded limit plus 22 bytes on decode, including its excess-byte probe. It outputs decoded data only after full verification and opens new files with exclusive creation. A filesystem write failure can leave a partial new file.
+- Only the Go library streams. It uses fixed block buffers, small input/output buffers and a running CRC. Provide known sizes and a bounded reader with appropriate deadlines. Data written before the final checksum, EOF and writer flush are provisional. Use a temporary file, discard on any error, and commit only after success.
+- Avoid terminal display, case-insensitive deduplication, text cleanup and copy/paste. W can contain invisible and bidirectional characters. Never interpolate untrusted text into HTML, URLs, shell commands, SQL or logs. Use context-appropriate escaping, parameter binding and safe file permissions. Go's default HTML escaping is intentional.
+- Reject all untrusted decodes on error. Verify that input controls, output directory and downstream file operations are appropriate for the application. The benchmark helpers assume trusted, locally generated fixtures.
+
+For a reproducible issue, record the implementation, profile, smallest nonprivate test bytes, configured limits and observed error. Include a regression in the negative corpus. See [validation tests](tests/negative.py), [fuzzer](u8rank_test.go) and [wire rules](SPEC.md). This project has had no independent security audit.

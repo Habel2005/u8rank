@@ -1,0 +1,257 @@
+[
+  {
+    "profile": "C",
+    "hex": "",
+    "text": "UR1C00000000:00000000"
+  },
+  {
+    "profile": "C",
+    "hex": "f7",
+    "text": "UR1C00000001:$bf1db8832"
+  },
+  {
+    "profile": "C",
+    "hex": "4f40",
+    "text": "UR1C00000002:$&N40e400a5"
+  },
+  {
+    "profile": "C",
+    "hex": "569512",
+    "text": "UR1C00000003:'Lrm68ff8407"
+  },
+  {
+    "profile": "C",
+    "hex": "d20c26a4376f37fd1924d590c61b5c45a2aa438067414373e90fcb6a1cafd48f92c45e8b94a21873ed",
+    "text": "UR1C00000029:B2RpLQ\u0763h\u0187L/\u0253<+Ko__m;kbCW\u0293\u074dvN86\u051c`VsFR\u0523Kr\u05e8lef23812c"
+  },
+  {
+    "profile": "C",
+    "hex": "f358b290118ee56b2afefffbbac768cdeb1f71da84205fc20ecc7b4fb861a33b87a7113a57c5d80c51bd",
+    "text": "UR1C0000002a:}&?uW.\u04fbM\u04325y#:M=Uig\u00ebcfM\u0575WMM=R8\u00e3Y{rl2:\u01af@\u0103TM9v42b89dcd"
+  },
+  {
+    "profile": "C",
+    "hex": "690c4713602d9425006b5da0e4faa5b8d23152916d591a057f66c14cecfbc9e11884f7d39561f353c3e185",
+    "text": "UR1C0000002b:H\u00a2+x\u03a7>>C\u068a{?/<e5Ct\u010fW\u046baMN*7x\u0168@B\u0571!M.\u07da){[5n5r~#Kba33a061"
+  },
+  {
+    "profile": "C",
+    "hex": "515e3419fcd20fcede39eac8b63fb7c13309e7c7a0bef5ec6a384a06d6bc4227be88fb56cea1aa1b34546366bc19a2549eff0eb4f53781cc0c01dba0aa730db2b1dbcc506820523e37ab44f724e2bf1b3ae9164b",
+    "text": "UR1C00000054:@-D/K-n\u02ec3qP\u00fa_=MMy~t:}S'\u069a;q*'uwR\u0479`Pp,I\u0116!>mC|TeFu]Cp&{&^^^5\u03d8\u04d41[g~$%XY#LOn\u02fc:>l}CQwgP,.%\u0229u,4HyA1ce093b7"
+  },
+  {
+    "profile": "C",
+    "hex": "adbfb8be7bd8aa93c4ac2ab071317e04272a10a79b0400a15b7ac462b8ff322b1b431223532f7f8d330c27fdd100154a855abb0b0d2064a6b08881a5ee66c780825d61ba8605b684a86459bc5368100dc7fdb9227ae2a131762279f7c2de672d734dbc2b483806b88d70e6e7ba766a33cf2fb13c78cfda6a3236bccaea1280e669185dfed5",
+    "text": "UR1C00000085:c@`)\u06c9{-We2+Y+\u013dmG&j_\u0548^;eFEWj|[7\u07ceh\u03e3s-y=goq3^oQo0wPHW5Dg]KEv\u06fbsB/Wx\u0639+Nv*G\u0254\u04b89!9T*6`R>h>|Ii\u071a\u0413<POSfzECReLJ>\u0167xOVg\u0214SUeRB#)=Z:_Q(u?\u079f\u0231)aJm\u0565z\u03e0r!&$ajfwzg\u02ead8d59887"
+  },
+  {
+    "profile": "C",
+    "hex": "00",
+    "text": "UR1C00000001:!!d202ef8d"
+  },
+  {
+    "profile": "C",
+    "hex": "ff",
+    "text": "UR1C00000001:$jff000000"
+  },
+  {
+    "profile": "C",
+    "hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "text": "UR1C00000054:!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!74ccea76"
+  },
+  {
+    "profile": "C",
+    "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "text": "UR1C0000002a:\u01deF.w(2^v\u0689flRl%\u070bWO.t\u018f\u04ffOQC^u\u0450I9UNeB=gf\u069fcFUbAO8487ab5e"
+  },
+  {
+    "profile": "C",
+    "hex": "0048656c6c6f00",
+    "text": "UR1C00000007:!!bv[9\u0242Rfdeda2d5"
+  },
+  {
+    "profile": "C",
+    "hex": "ce9aceb1cebbceb7cebcceadcf81ceb120e29895",
+    "text": "UR1C00000014:E_}@,>\u06d4\u0572$6\u057f\u0789o4\u0137/z@z4f07e40f"
+  },
+  {
+    "profile": "C",
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "text": "UR1C00000100:!!2F7]db\u02fa:4JbK(\u013a\u07e2Jau}Gn(\u071c\u03b2M:1H`XbExc@1}J@0\u02a4W1b|T=l'=X}Ld^a9<\u00d6J1rq?3MWH/!!\u06ad\u05de*xC4j,5GPfOIsVn%A7dYMs|T_>gr?3:-uOH-K\u03b0P\u0409;/8\u06fcae\u0422YxnqbXA^n/\u040a\u03ectPxBqB3%hJ\u049fx%k\u0419-vzEz~fh\u05beC\u0211sYj-O,\u015cc$QmM|1'64-3`aM*vR:z\u00ddH$bV$-jYe`H6]\u0787\u0648(kOUF\u04298v\u027fkw{K?du\u01ad\u0118Cvq!}ru&\u04eal\u0606F|f<]\u02ecN*1Q\u04dc#fvmoL8f:/\u01fdp~Cv4!_:n\u0296>3YH2^xW29058c73"
+  },
+  {
+    "profile": "C",
+    "hex": "ffc080ef",
+    "text": "UR1C00000004:H_iRM65d8280f"
+  },
+  {
+    "profile": "W",
+    "hex": "",
+    "text": "UR1W00000000:00000000"
+  },
+  {
+    "profile": "W",
+    "hex": "f7",
+    "text": "UR1W00000001:$bf1db8832"
+  },
+  {
+    "profile": "W",
+    "hex": "4f40",
+    "text": "UR1W00000002:#\u066040e400a5"
+  },
+  {
+    "profile": "W",
+    "hex": "569512",
+    "text": "UR1W00000003:'&<]68ff8407"
+  },
+  {
+    "profile": "W",
+    "hex": "5e3c83370f8f8f30b6432f014b9efb1e9b05cb56c138aab762ab",
+    "text": "UR1W0000001a:.=2y\u0434,&K>C\u02173_\u07cf|Vwtq7'<S\u02e4=,f0b6cb763"
+  },
+  {
+    "profile": "W",
+    "hex": "8b69d60f661b3086dd0a753869883bc1c741790cc72d03d6d38ec5",
+    "text": "UR1W0000001b:LS6X\u05ea,a\u02f5\u03b5W\u0210&}}\u0114M\u05fc-JBM$dz{xa3c8d200"
+  },
+  {
+    "profile": "W",
+    "hex": "351e02a4d51baee00e359ce9d575f3e0af34fd207ea1a017a9b8e316",
+    "text": "UR1W0000001c:24\u0732X\u0187A\u011f*,_$GMO\u06f9\u0182P=\u00af(g>U,!f!8f58e4e07"
+  },
+  {
+    "profile": "W",
+    "hex": "a167b30172672c7f9a7e4532278c57371070187d7f2a39f36ec0108854f3deeb7d8fa611b7ca5047d4fa2fe8bec1a251031b1c1878f5",
+    "text": "UR1W00000036:S1\u07ca\u06c7Q\u07c1,;#B+Vo%-bG}\u060e\u04ffE`8UL6cKY\u04acxy.Qm:\u02a5U\u0781oky7):\u04a4\u071f-BYx1,/9eb68d45"
+  },
+  {
+    "profile": "W",
+    "hex": "0f6dc9449902949a58be671dd52f5f3bddd1a2f36f3447a3b9bd27285e600307049c284186f5b7101cbcad40ce0b1ad7645cae0daab0223446af72ffc3cd0218f6e7b7df2fedccd079fc9202700fd64db750ff75e3c106f6",
+    "text": "UR1W00000058:&o?Rt|%1!\u00c7?iq_mG\u014b{wnnsK\u022e6bk\u07f7.A\u032dEy\u0780X%m\u0427\u04b2/a'8/#O`Ptw`THst6,OFmL`,n8[\u039dVGS\u072e\u0206zGX\u0238tv\u0620%JNI#Bf+V}l\u0716773c430d"
+  },
+  {
+    "profile": "W",
+    "hex": "00",
+    "text": "UR1W00000001:!!d202ef8d"
+  },
+  {
+    "profile": "W",
+    "hex": "ff",
+    "text": "UR1W00000001:$jff000000"
+  },
+  {
+    "profile": "W",
+    "hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "text": "UR1W00000036:!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!35a36dfd"
+  },
+  {
+    "profile": "W",
+    "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "text": "UR1W0000001b:p\u05a6\u0700,NLm4*\u0424t\u05f3''`FNs+\u03b2VH*U:\u04cf892ea64c"
+  },
+  {
+    "profile": "W",
+    "hex": "0048656c6c6f00",
+    "text": "UR1W00000007:!!X0\u011a'R2fdeda2d5"
+  },
+  {
+    "profile": "W",
+    "hex": "ce9aceb1cebbceb7cebcceadcf81ceb120e29895",
+    "text": "UR1W00000014:3u@Vz\u038f#\u0280O/oJL\u02cf?i0Ke]?4f07e40f"
+  },
+  {
+    "profile": "W",
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "text": "UR1W00000100:!!0DPpmig3\u07f2I\u0722(\u07c88i8L\u040b)u>-cyaT*=}\u04f7d\u0647\u02cfJ]bcEDif]\u045d\u06f7|hp\u0670d\u0307S2Y]@HSmLk-&,\u02f8.\u02cb04p,meoeI/X\u01e3c!:v;f{I\u0500)OR=4:SS;)<9mO\u07b4'r\u0681&P\u03dbC#j\u05c6_#tvlO!\u042b\u07dfQ+k,|D4Dx\u04e3\u07f4W\u06e6K?IB<\u00cfVLW[n)MM1.G\u0427p\u036dAg*(G\u060d~`S[(hounG$uV)\u04eci([1cui4><e~f_}hI*[wv>4cQ:PP`\u03dd\u00e3zwu\u0478GXY#+porCOAfe%6D1;\u03d9\u0169HV\u024cTX'&S\u010bfc!4E'4fJku'\u04100^*23\u0437,J\u0757=^29058c73"
+  },
+  {
+    "profile": "W",
+    "hex": "ffc080ef",
+    "text": "UR1W00000004:D\u00be:Q65d8280f"
+  },
+  {
+    "profile": "A",
+    "hex": "",
+    "text": "UR1A00000000:00000000"
+  },
+  {
+    "profile": "A",
+    "hex": "f7",
+    "text": "UR1A00000001:$bf1db8832"
+  },
+  {
+    "profile": "A",
+    "hex": "4f40",
+    "text": "UR1A00000002:$FR40e400a5"
+  },
+  {
+    "profile": "A",
+    "hex": "569512",
+    "text": "UR1A00000003:)<Fe68ff8407"
+  },
+  {
+    "profile": "A",
+    "hex": "59a18ba6d11b4527f9b1eaa199301cf4aba14c0c0c",
+    "text": "UR1A00000015:,S'Bmhp5mO6!/A%{zfeF9.3X/c1585154d"
+  },
+  {
+    "profile": "A",
+    "hex": "1b6e3fe03a8f804209a9cd2827ea1dff35d9ae6efd92",
+    "text": "UR1A00000016:*|8#(WK`v0wWI42^osvqM{mU6]]5afb1c1b"
+  },
+  {
+    "profile": "A",
+    "hex": "f1bf423bb46c2f8586c0c176d5e0dfe5e113809751dee4",
+    "text": "UR1A00000017:r&qV2.vML'#KXgYV2Yda*-q[-}8$N75f37d84"
+  },
+  {
+    "profile": "A",
+    "hex": "860bfea4c759bc9002a881796b787f8942cc6d5936138db206f21525ac45a8392917f0b5a0bb1ad3550a7149",
+    "text": "UR1A0000002c:Mog(dMv;k/L-/K(*L2O`_FO0mSzP@pY}W'r!x:-Wds(xSBl_+UCtUG323bd25b"
+  },
+  {
+    "profile": "A",
+    "hex": "431e02506446d76f3f5b33d44ff996eb3605c8fe2fd47c32b0d249a5a7cad544fb4ea02d42e2709b9ddde708a9b5bbdddd6103730b9f2fdb2a65d72a7906575db0910e6561c2fcf857",
+    "text": "UR1A00000049:7z3^(~;fA{$v7??ui}^I7]-0a(oJZJ^jjhf?A/[Zd)_j<V73,*[BR*YO^OgS,w)tf.2W]E6/Zl$o</Uj?!k]h4ky~f91bee8ff"
+  },
+  {
+    "profile": "A",
+    "hex": "00",
+    "text": "UR1A00000001:!!d202ef8d"
+  },
+  {
+    "profile": "A",
+    "hex": "ff",
+    "text": "UR1A00000001:$jff000000"
+  },
+  {
+    "profile": "A",
+    "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "text": "UR1A0000002c:!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!8324661c"
+  },
+  {
+    "profile": "A",
+    "hex": "ffffffffffffffffffffffffffffffffffffffffffff",
+    "text": "UR1A00000016:vd^In!Wa3sEbN?C&>ayH^j`YSm9a531925f"
+  },
+  {
+    "profile": "A",
+    "hex": "0048656c6c6f00",
+    "text": "UR1A00000007:!#I;N<#9Nfdeda2d5"
+  },
+  {
+    "profile": "A",
+    "hex": "ce9aceb1cebbceb7cebcceadcf81ceb120e29895",
+    "text": "UR1A00000014:*egryTFu(,;aGQwf3J)iWZ7W[4f07e40f"
+  },
+  {
+    "profile": "A",
+    "hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "text": "UR1A00000100:!!,uNnsD]`4H/~kQSbW(7Io9Mvt)6VnnM*QyT*rd)fIZOU/2-fr.qE0K$h0,>`8H~?:1aAb=S6,n^Llkt7`NaNhRmT=tin9[9i+Q='QU(LfE>tyYnFgzq2k6DAV1ovOD!5La-`tF,FS0%|+0'a`xIQ)vdMJyvD;kZEM@qLNb38KyW-NQK~}QKQtY;tKTtTU>En@GEhnMW%YFw'?IXo=3O,OE[ji?/|[S'cD$XbAo.-G`i~+*jItd!68NZpaCW:N/j<g4xEgdb!cJDEk6a1n:'n`L0xcr7_;fCn_Dw>+>t$%)eJQc@p]gKU=!avn29058c73"
+  },
+  {
+    "profile": "A",
+    "hex": "ffc080ef",
+    "text": "UR1A00000004:^u=j^65d8280f"
+  }
+]

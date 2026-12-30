@@ -1,0 +1,20 @@
+         61512 function calls (61504 primitive calls) in 0.018 seconds
+
+   Ordered by: internal time
+   List reduced from 68 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      391    0.008    0.000    0.012    0.000 codec.py:29(unrank)
+      391    0.004    0.000    0.004    0.000 codec.py:50(rank)
+    17339    0.002    0.000    0.002    0.000 {built-in method builtins.divmod}
+    17814    0.001    0.000    0.001    0.000 {method 'append' of 'list' objects}
+22916/22912    0.001    0.000    0.001    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.005    0.005 codec.py:137(decode)
+        2    0.000    0.000    0.000    0.000 {method 'fullmatch' of 're.Pattern' objects}
+        1    0.000    0.000    0.013    0.013 codec.py:92(encode)
+      392    0.000    0.000    0.000    0.000 {method 'join' of 'str' objects}
+      392    0.000    0.000    0.000    0.000 {method 'decode' of 'bytes' objects}
+      391    0.000    0.000    0.000    0.000 {method 'extend' of 'bytearray' objects}
+      391    0.000    0.000    0.000    0.000 {method 'to_bytes' of 'int' objects}
+
+

@@ -1,0 +1,4 @@
+ok  	u8rank	15.662s
+?   	u8rank/benchmarks/measure	[no test files]
+?   	u8rank/benchmarks/stream	[no test files]
+?   	u8rank/cmd/u8rank	[no test files]
